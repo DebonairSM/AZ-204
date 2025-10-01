@@ -1,0 +1,122 @@
+graph TD
+    A["AZ-204: Developing Solutions for Microsoft Azure"] --> B["Domain 1: Develop Azure Compute Solutions<br/>25-30%"]
+    A --> C["Domain 2: Develop for Azure Storage<br/>10-15%"]
+    A --> D["Domain 3: Implement Azure Security<br/>15-20%"]
+    A --> E["Domain 4: Monitor, Troubleshoot, and Optimize<br/>10-15%"]
+    A --> F["Domain 5: Connect to and Consume Azure Services<br/>25-30%"]
+    A --> G["Domain 6: Deploy Azure Resources<br/>10-15%"]
+
+    B --> B1["Azure App Service Web Apps"]
+    B --> B2["Azure Functions"]
+    B --> B3["Containerized Solutions"]
+    
+    B1 --> B1a["Deployment Slots"]
+    B1 --> B1b["Continuous Deployment"]
+    B1 --> B1c["Auto-scaling"]
+    B1 --> B1d["Custom Domains"]
+    
+    B2 --> B2a["HTTP Triggers"]
+    B2 --> B2b["Queue Triggers"]
+    B2 --> B2c["Scaling Plans"]
+    B2 --> B2d["Bindings"]
+    
+    B3 --> B3a["Azure Container Instances"]
+    B3 --> B3b["Azure Container Registry"]
+    B3 --> B3c["Azure Kubernetes Service"]
+
+    C --> C1["Blob Storage"]
+    C --> C2["Cosmos DB"]
+    C --> C3["Relational Databases"]
+    
+    C1 --> C1a["Access Tiers"]
+    C1 --> C1b["SAS Tokens"]
+    C1 --> C1c["Lifecycle Management"]
+    
+    C2 --> C2a["Consistency Models"]
+    C2 --> C2b["Partitioning"]
+    C2 --> C2c["Change Feed"]
+    
+    C3 --> C3a["Azure SQL Database"]
+    C3 --> C3b["Connection Pooling"]
+    C3 --> C3c["Entity Framework"]
+
+    D --> D1["Managed Identities"]
+    D --> D2["Key Vault"]
+    D --> D3["Authentication"]
+    D --> D4["App Configuration"]
+    
+    D1 --> D1a["System-assigned"]
+    D1 --> D1b["User-assigned"]
+    D1 --> D1c["Access Azure Services"]
+    
+    D2 --> D2a["Secrets Management"]
+    D2 --> D2b["Certificate Management"]
+    D2 --> D2c["Access Policies"]
+    
+    D3 --> D3a["Microsoft Identity Platform"]
+    D3 --> D3b["MSAL"]
+    D3 --> D3c["App Registration"]
+    
+    D4 --> D4a["Feature Flags"]
+    D4 --> D4b["Configuration Management"]
+    D4 --> D4c["Centralized Settings"]
+
+    E --> E1["Application Insights"]
+    E --> E2["Log Analytics"]
+    E --> E3["Performance Optimization"]
+    
+    E1 --> E1a["Telemetry"]
+    E1 --> E1b["Custom Events"]
+    E1 --> E1c["Performance Monitoring"]
+    
+    E2 --> E2a["KQL Queries"]
+    E2 --> E2b["Workbooks"]
+    E2 --> E2c["Alerts"]
+    
+    E3 --> E3a["Auto-scaling"]
+    E3 --> E3b["Caching"]
+    E3 --> E3c["Database Optimization"]
+
+    F --> F1["Messaging Services"]
+    F --> F2["API Management"]
+    F --> F3["SDKs and REST APIs"]
+    
+    F1 --> F1a["Service Bus"]
+    F1 --> F1b["Event Grid"]
+    F1 --> F1c["Event Hubs"]
+    F1 --> F1d["Storage Queues"]
+    
+    F2 --> F2a["Import APIs"]
+    F2 --> F2b["Policies"]
+    F2 --> F2c["Developer Portal"]
+    
+    F3 --> F3a["Azure SDKs"]
+    F3 --> F3b["REST APIs"]
+    F3 --> F3c["GraphQL"]
+
+    G --> G1["ARM Templates"]
+    G --> G2["Bicep"]
+    G --> G3["Deployment Pipelines"]
+    
+    G1 --> G1a["JSON Syntax"]
+    G1 --> G1b["Template Functions"]
+    G1 --> G1c["Linked Templates"]
+    
+    G2 --> G2a["Simplified Syntax"]
+    G2 --> G2b["Modules"]
+    G2 --> G2c["Compilation"]
+    
+    G3 --> G3a["Azure DevOps"]
+    G3 --> G3b["GitHub Actions"]
+    G3 --> G3c["Azure CLI"]
+
+    classDef domain fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef subdomain fill:#f3e5f5,stroke:#4a148c,stroke-width:1px
+    classDef topic fill:#e8f5e8,stroke:#1b5e20,stroke-width:1px
+
+    class B,C,D,E,F,G domain
+    class B1,B2,B3,C1,C2,C3,D1,D2,D3,D4,E1,E2,E3,F1,F2,F3,G1,G2,G3 subdomain
+    class B1a,B1b,B1c,B1d,B2a,B2b,B2c,B2d,B3a,B3b,B3c,C1a,C1b,C1c,C2a,C2b,C2c,C3a,C3b,C3c,D1a,D1b,D1c,D2a,D2b,D2c,D3a,D3b,D3c,D4a,D4b,D4c,E1a,E1b,E1c,E2a,E2b,E2c,E3a,E3b,E3c,F1a,F1b,F1c,F1d,F2a,F2b,F2c,F3a,F3b,F3c,G1a,G1b,G1c,G2a,G2b,G2c,G3a,G3b,G3c topic
+
+
+

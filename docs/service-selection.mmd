@@ -1,0 +1,239 @@
+flowchart TD
+    A["Need to Send Messages/Events?"] --> B{"Message Delivery Requirements"}
+    
+    B -->|"Guaranteed delivery, transactions, sessions"| C["Service Bus"]
+    
+    C --> C1{"Service Bus Pattern?"}
+    C1 -->|"One-to-one messaging"| C2["Service Bus Queues"]
+    C1 -->|"One-to-many messaging"| C3["Service Bus Topics"]
+    
+    C2 --> C2a["Point-to-point communication"]
+    C2 --> C2b["Single consumer per message"]
+    C2 --> C2c["FIFO with sessions"]
+    C2 --> C2d["Dead letter queue"]
+    
+    C3 --> C3a["Publish-subscribe pattern"]
+    C3 --> C3b["Multiple consumers"]
+    C3 --> C3c["Message filtering"]
+    C3 --> C3d["Dead letter queue"]
+    B -->|"Event-driven, reactive architecture"| D["Event Grid"]
+    
+    D --> D1{"Event Grid Pattern?"}
+    D1 -->|"Custom event routing"| D2["Custom Topics"]
+    D1 -->|"Azure service events"| D3["System Topics"]
+    D1 -->|"Partner integrations"| D4["Partner Topics"]
+    
+    D2 --> D2a["Custom event publishers"]
+    D2 --> D2b["Flexible routing rules"]
+    D2 --> D2c["Webhook subscriptions"]
+    
+    D3 --> D3a["Azure service events"]
+    D3 --> D3b["Resource group events"]
+    D3 --> D3c["Subscription events"]
+    
+    D4 --> D4a["Third-party integrations"]
+    D4 --> D4b["Partner event sources"]
+    D4 --> D4c["External event routing"]
+    B -->|"High-throughput data streaming"| E["Event Hubs"]
+    
+    E --> E1{"Event Hubs Pattern?"}
+    E1 -->|"Real-time analytics"| E2["Event Hubs Standard"]
+    E1 -->|"High-scale ingestion"| E3["Event Hubs Dedicated"]
+    E1 -->|"Cost-effective streaming"| E4["Event Hubs Basic"]
+    
+    E2 --> E2a["Real-time processing"]
+    E2 --> E2b["Multiple consumer groups"]
+    E2 --> E2c["Capture to storage"]
+    E2 --> E2d["Dead letter queue"]
+    
+    E3 --> E3a["Isolated compute"]
+    E3 --> E3b["Higher throughput"]
+    E3 --> E3c["Dedicated resources"]
+    E3 --> E3d["Dead letter queue"]
+    
+    E4 --> E4a["Basic ingestion"]
+    E4 --> E4b["Single consumer group"]
+    E4 --> E4c["Lower cost"]
+    B -->|"Simple, cost-effective messaging"| F["Storage Queues"]
+    
+    F --> F1{"Storage Queue Pattern?"}
+    F1 -->|"Simple message processing"| F2["Standard Queues"]
+    F1 -->|"Priority-based processing"| F3["Priority Queues"]
+    
+    F2 --> F2a["Generally FIFO processing"]
+    F2 --> F2b["At-least-once delivery"]
+    F2 --> F2c["Cost-effective"]
+    F2 --> F2d["Manual poison handling"]
+    
+    F3 --> F3a["Message prioritization"]
+    F3 --> F3b["Urgent message handling"]
+    F3 --> F3c["Priority levels"]
+    F3 --> F3d["Manual poison handling"]
+    
+    F2d --> F2d1["Check DequeueCount property"]
+    F2d --> F2d2["Move to app-defined queue"]
+    F2d --> F2d3["Manual retry or analysis"]
+    
+    F3d --> F3d1["Check DequeueCount property"]
+    F3d --> F3d2["Move to app-defined queue"]
+    F3d --> F3d3["Manual retry or analysis"]
+    
+    G["Need to Store Secrets/Configuration?"] --> H{"Type of Data"}
+    
+    H -->|"Connection strings, API keys, certificates"| I["Key Vault"]
+    
+    I --> I1{"Key Vault Type?"}
+    I1 -->|"Software-protected keys"| I2["Standard Vault"]
+    I1 -->|"HSM-protected keys"| I3["Premium Vault"]
+    I1 -->|"Dedicated HSM service"| I4["Managed HSM"]
+    
+    I2 --> I2a["Software-protected keys"]
+    I2 --> I2b["FIPS 140-2 Level 1"]
+    I2 --> I2c["Cost-effective"]
+    
+    I3 --> I3a["HSM-protected keys"]
+    I3 --> I3b["FIPS 140-3 Level 3"]
+    I3 --> I3c["PCI compliant"]
+    
+    I4 --> I4a["Dedicated HSM service"]
+    I4 --> I4b["FIPS 140-2 Level 3"]
+    I4 --> I4c["Single tenant"]
+    
+    I2 --> I2d["Soft delete protection"]
+    I2 --> I2e["Purge protection"]
+    I3 --> I3d["Soft delete protection"]
+    I3 --> I3e["Purge protection"]
+    I4 --> I4d["Soft delete protection"]
+    I4 --> I4e["Purge protection"]
+    H -->|"Application settings, feature flags"| J["App Configuration"]
+    
+    J --> J1{"App Configuration Type?"}
+    J1 -->|"Standard configuration"| J2["Standard Tier"]
+    J1 -->|"Free tier"| J3["Free Tier"]
+    
+    J2 --> J2a["10,000 requests/day"]
+    J2 --> J2b["Feature flags"]
+    J2 --> J2c["Key-value pairs"]
+    J2 --> J2d["Point-in-time snapshots"]
+    
+    J3 --> J3a["1,000 requests/day"]
+    J3 --> J3b["Key-value pairs"]
+    J3 --> J3c["No feature flags"]
+    J3 --> J3d["No snapshots"]
+    L["Need Authentication?"] --> M{"Authentication Type"}
+    
+    M -->|"Azure services access without credentials"| N["Managed Identity"]
+    
+    N --> N1{"Managed Identity Type?"}
+    N1 -->|"System-assigned identity"| N2["System-Assigned"]
+    N1 -->|"User-assigned identity"| N3["User-Assigned"]
+    
+    N2 --> N2a["Tied to resource lifecycle"]
+    N2 --> N2b["Automatic creation/deletion"]
+    N2 --> N2c["Unique per resource"]
+    N2 --> N2d["No credential management"]
+    
+    N3 --> N3a["Independent lifecycle"]
+    N3 --> N3b["Manual creation/deletion"]
+    N3 --> N3c["Reusable across resources"]
+    N3 --> N3d["No credential management"]
+    
+    M -->|"Enterprise user authentication"| O["Microsoft Entra ID"]
+    M -->|"Consumer/customer authentication"| P["Azure AD B2C"]
+    M -->|"API authentication & management"| Q["API Management"]
+    M -->|"Service principal authentication"| R["Service Principals"]
+    
+    O --> O1["OAuth 2.0 / OpenID Connect"]
+    O --> O2["SAML 2.0"]
+    O --> O3["WS-Federation"]
+    
+    P --> P1["OAuth 2.0 / OpenID Connect"]
+    P --> P2["SAML 2.0"]
+    P --> P3["Social logins"]
+    
+    Q --> Q1["OAuth 2.0"]
+    Q --> Q2["API Keys"]
+    Q --> Q3["JWT tokens"]
+    
+    R --> R1["OAuth 2.0 Client Credentials"]
+    R --> R2["Certificate-based auth"]
+    
+    S["Need Monitoring?"] --> T{"Monitoring Type"}
+    
+    T -->|"Application performance, telemetry"| U["Application Insights"]
+    T -->|"Log analysis, KQL queries"| V["Log Analytics"]
+    T -->|"Infrastructure monitoring"| W["Azure Monitor"]
+    
+    X["Need Container Solutions?"] --> Y{"Container Requirements"}
+    
+    Y -->|"Simple container deployment"| Z["Azure Container Instances"]
+    Y -->|"Private container registry"| AA["Azure Container Registry"]
+    Y -->|"Managed Kubernetes"| BB["Azure Kubernetes Service"]
+    
+    CC["Need Storage?"] --> DD{"Storage Type"}
+    
+    DD -->|"Unstructured data, files"| EE["Blob Storage"]
+    DD -->|"NoSQL, global distribution"| FF["Cosmos DB"]
+    
+    FF --> FF1{"Cosmos DB API?"}
+    FF1 -->|"Document database"| FF2["Core (SQL) API"]
+    FF1 -->|"MongoDB compatibility"| FF3["MongoDB API"]
+    FF1 -->|"Wide-column store"| FF4["Cassandra API"]
+    FF1 -->|"Key-value store"| FF5["Table API"]
+    FF1 -->|"Graph database"| FF6["Gremlin API"]
+    
+    FF2 --> FF2a["JSON documents"]
+    FF2 --> FF2b["SQL queries"]
+    FF2 --> FF2c["Serverless option"]
+    
+    FF3 --> FF3a["MongoDB drivers"]
+    FF3 --> FF3b["Aggregation pipeline"]
+    FF3 --> FF3c["MongoDB tools"]
+    
+    FF4 --> FF4a["CQL queries"]
+    FF4 --> FF4b["Cassandra drivers"]
+    FF4 --> FF4c["Wide-column data"]
+    
+    FF5 --> FF5a["Key-value pairs"]
+    FF5 --> FF5b["Azure Table Storage"]
+    FF5 --> FF5c["Simple queries"]
+    
+    FF6 --> FF6a["Graph queries"]
+    FF6 --> FF6b["Gremlin language"]
+    FF6 --> FF6c["Relationship data"]
+    DD -->|"Relational data"| GG["Azure SQL Database"]
+    
+    HH["Need Compute?"] --> II{"Compute Requirements"}
+    
+    II -->|"Web applications, APIs"| JJ["Azure App Service"]
+    II -->|"Serverless functions"| KK["Azure Functions"]
+    II -->|"Custom applications"| LL["Virtual Machines"]
+    
+    MM["Need Deployment?"] --> NN{"Deployment Method"}
+    
+    NN -->|"Infrastructure as Code (JSON)"| OO["ARM Templates"]
+    NN -->|"Infrastructure as Code (Bicep)"| PP["Bicep"]
+    NN -->|"CI/CD Pipelines"| QQ["Azure DevOps"]
+    NN -->|"GitHub integration"| RR["GitHub Actions"]
+    
+    classDef messaging fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef security fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef monitoring fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef container fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef storage fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef compute fill:#e0f2f1,stroke:#00796b,stroke-width:2px
+    classDef deployment fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    classDef feature fill:#fff8e1,stroke:#ff8f00,stroke-width:2px
+    
+    class C,C1,C2,C3,D,D1,D2,D3,D4,E,E1,E2,E3,E4,F,F1,F2,F3 messaging
+    class C2a,C2b,C2c,C2d,C3a,C3b,C3c,C3d,D2a,D2b,D2c,D3a,D3b,D3c,D4a,D4b,D4c,E2a,E2b,E2c,E2d,E3a,E3b,E3c,E3d,E4a,E4b,E4c,F2a,F2b,F2c,F2d,F3a,F3b,F3c,F3d,F2d1,F2d2,F2d3,F3d1,F3d2,F3d3 feature
+    class I,I1,I2,I3,I4,J,J1,J2,J3,L,M,N,N1,N2,N3,O,P,Q,R security
+    class I2a,I2b,I2c,I2d,I2e,I3a,I3b,I3c,I3d,I3e,I4a,I4b,I4c,I4d,I4e,J2a,J2b,J2c,J2d,J3a,J3b,J3c,J3d,N2a,N2b,N2c,N2d,N3a,N3b,N3c,N3d,O1,O2,O3,P1,P2,P3,Q1,Q2,Q3,R1,R2,FF2a,FF2b,FF2c,FF3a,FF3b,FF3c,FF4a,FF4b,FF4c,FF5a,FF5b,FF5c,FF6a,FF6b,FF6c feature
+    class S,T,U,V,W monitoring
+    class X,Y,Z,AA,BB container
+    class CC,DD,EE,FF,FF1,FF2,FF3,FF4,FF5,FF6,GG storage
+    class HH,II,JJ,KK,LL compute
+    class MM,NN,OO,PP,QQ,RR deployment
+
+
+

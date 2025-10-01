@@ -1,0 +1,45 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "az204-comprehensive-app", "az204-comprehensive-app", "{D60EDEC5-B65A-54B4-92ED-898C0A00BD44}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2B40E3BD-38F5-E69E-9086-C20449ADA82A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "functions", "functions", "{37807A03-0104-E84A-F5B3-179ABBCF8535}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudTechSolutions_Functions", "az204-comprehensive-app\src\functions\CloudTechSolutions.Functions\CloudTechSolutions_Functions.csproj", "{67B4B8DD-9522-C5C6-DD1D-7F98A6147446}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "web-app", "web-app", "{2D4810F8-468A-DFCB-26E6-6A8512E694DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudTechSolutions.WebApp", "az204-comprehensive-app\src\web-app\CloudTechSolutions.WebApp\CloudTechSolutions.WebApp.csproj", "{BE6EA693-126C-8467-202D-18974EB8FA2A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{67B4B8DD-9522-C5C6-DD1D-7F98A6147446}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67B4B8DD-9522-C5C6-DD1D-7F98A6147446}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67B4B8DD-9522-C5C6-DD1D-7F98A6147446}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67B4B8DD-9522-C5C6-DD1D-7F98A6147446}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE6EA693-126C-8467-202D-18974EB8FA2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE6EA693-126C-8467-202D-18974EB8FA2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE6EA693-126C-8467-202D-18974EB8FA2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE6EA693-126C-8467-202D-18974EB8FA2A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{2B40E3BD-38F5-E69E-9086-C20449ADA82A} = {D60EDEC5-B65A-54B4-92ED-898C0A00BD44}
+		{37807A03-0104-E84A-F5B3-179ABBCF8535} = {2B40E3BD-38F5-E69E-9086-C20449ADA82A}
+		{67B4B8DD-9522-C5C6-DD1D-7F98A6147446} = {37807A03-0104-E84A-F5B3-179ABBCF8535}
+		{2D4810F8-468A-DFCB-26E6-6A8512E694DC} = {2B40E3BD-38F5-E69E-9086-C20449ADA82A}
+		{BE6EA693-126C-8467-202D-18974EB8FA2A} = {2D4810F8-468A-DFCB-26E6-6A8512E694DC}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C718B1B7-6F56-44BF-83D7-6569F774A682}
+	EndGlobalSection
+EndGlobal

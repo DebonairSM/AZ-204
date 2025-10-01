@@ -1,0 +1,6 @@
+@DataExporter_HostAddress = http://localhost:5015
+
+GET {{DataExporter_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
